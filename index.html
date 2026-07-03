@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カウンセリング申込書 | あんしんインプラント</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "MS Gothic", sans-serif;
+    background: #f0f4f8;
+    color: #1a1a2e;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .wrapper {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ---- header ---- */
+  .page-header {
+    background: linear-gradient(135deg, #1a3a5c 0%, #2563a8 100%);
+    border-radius: 14px;
+    padding: 28px 32px 22px;
+    margin-bottom: 24px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(37,99,168,.35);
+  }
+  .page-header h1 { font-size: 22px; letter-spacing: .08em; margin-bottom: 6px; }
+  .page-header p  { font-size: 13px; opacity: .8; }
+
+  /* ---- progress bar ---- */
+  .progress-bar {
+    background: #dce8f7;
+    border-radius: 999px;
+    height: 8px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    background: linear-gradient(90deg, #2563a8, #38bdf8);
+    height: 100%;
+    width: 0%;
+    transition: width .4s ease;
+    border-radius: 999px;
+  }
+  .progress-label { font-size: 12px; color: #6b7280; text-align: right; margin-top: 4px; }
+
+  /* ---- pages ---- */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .page-badge {
+    display: inline-block;
+    background: #2563a8;
+    color: #fff;
+    font-size: 11px;
+    border-radius: 999px;
+    padding: 2px 12px;
+    margin-bottom: 12px;
+    letter-spacing: .05em;
+  }
+
+  /* ---- card ---- */
+  .card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 18px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+  }
+
+  /* ---- patient info ---- */
+  .patient-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .patient-grid .full { grid-column: 1 / -1; }
+
+  label.field-label {
+    display: block;
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 5px;
+    font-weight: 600;
+    letter-spacing: .04em;
+  }
+  input[type="text"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1a1a2e;
+    background: #f9fafb;
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: #2563a8;
+    box-shadow: 0 0 0 3px rgba(37,99,168,.12);
+    background: #fff;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+
+  .date-row { display: flex; gap: 8px; align-items: center; }
+  .date-row input[type="number"] { width: 70px; text-align: center; }
+  .date-row span { color: #6b7280; font-size: 14px; white-space: nowrap; }
+
+  /* ---- question ---- */
+  .q-block { margin-bottom: 26px; }
+  .q-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: #1a3a5c;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 4px solid #2563a8;
+    line-height: 1.5;
+  }
+  .q-sub {
+    font-size: 13px;
+    color: #6b7280;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+
+  /* ---- checkbox & radio grid ---- */
+  .check-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 7px 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background .15s, border-color .15s;
+    font-size: 14px;
+  }
+  .check-item:hover { background: #dce8f7; border-color: #93c5fd; }
+  .check-item input[type="checkbox"],
+  .check-item input[type="radio"] { display: none; }
+  .check-item .mark {
+    width: 18px; height: 18px;
+    border: 2px solid #9ca3af;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    color: #fff;
+    background: #fff;
+    transition: background .15s, border-color .15s;
+  }
+  .check-item.radio .mark { border-radius: 50%; }
+  .check-item.selected { background: #dbeafe; border-color: #2563a8; }
+  .check-item.selected .mark { background: #2563a8; border-color: #2563a8; }
+  .check-item.selected .mark::after { content: "✓"; }
+  .check-item.radio.selected .mark::after { content: "●"; font-size: 9px; }
+
+  /* other text */
+  .other-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+  .other-row label { white-space: nowrap; font-size: 14px; color: #374151; }
+  .other-row input { flex: 1; }
+
+  /* inline inputs inside questions */
+  .inline-num {
+    display: inline-block;
+    width: 60px;
+    border: none;
+    border-bottom: 1.5px solid #9ca3af;
+    padding: 2px 4px;
+    font-size: 14px;
+    background: transparent;
+    text-align: center;
+    outline: none;
+  }
+  .inline-num:focus { border-bottom-color: #2563a8; }
+
+  /* tooth location grid */
+  .jaw-group { margin-bottom: 12px; }
+  .jaw-label { font-size: 13px; font-weight: 700; color: #374151; margin-bottom: 6px; }
+
+  /* budget grid */
+  .budget-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+  .budget-item {
+    background: #f1f5f9;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 13px;
+    transition: background .15s, border-color .15s;
+    user-select: none;
+  }
+  .budget-item:hover { background: #dce8f7; border-color: #93c5fd; }
+  .budget-item.selected { background: #dbeafe; border-color: #2563a8; font-weight: 700; color: #1e40af; }
+
+  /* ---- navigation ---- */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .btn {
+    padding: 11px 28px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    transition: opacity .2s, transform .1s;
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: #2563a8; color: #fff; }
+  .btn-primary:hover { opacity: .88; }
+  .btn-ghost { background: #e5e7eb; color: #374151; }
+  .btn-ghost:hover { background: #d1d5db; }
+  .btn-submit { background: linear-gradient(135deg, #16a34a, #22c55e); color: #fff; }
+  .btn-print  { background: #374151; color: #fff; }
+
+  /* ---- consent ---- */
+  .consent-box {
+    background: #f0f9ff;
+    border: 1.5px solid #bae6fd;
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #0c4a6e;
+  }
+  .consent-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14px;
+    margin-top: 14px;
+  }
+  .consent-check input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; flex-shrink: 0; cursor: pointer; accent-color: #2563a8; }
+
+  /* ---- complete screen ---- */
+  .complete-screen { text-align: center; padding: 40px 0; }
+  .complete-icon { font-size: 60px; margin-bottom: 16px; }
+  .complete-screen h2 { font-size: 22px; color: #1a3a5c; margin-bottom: 10px; }
+  .complete-screen p  { color: #6b7280; font-size: 14px; margin-bottom: 24px; }
+  .complete-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+
+  /* ---- print ---- */
+  @media print {
+    body { background: #fff; font-size: 11pt; }
+    .wrapper { max-width: 100%; padding: 0; }
+    .page-header { background: #1a3a5c !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .progress-bar, .nav-row, .page-badge, .btn { display: none !important; }
+    .page { display: block !important; }
+    .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    .check-item.selected { border: 2px solid #000; font-weight: 700; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <h1>カウンセリング申込書</h1>
+    <p>インプラント　初診カウンセリング</p>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="progress-label" id="progressLabel"></div>
+
+  <!-- ===== PAGE 1 ===== -->
+  <div class="page active" id="page1">
+    <div class="page-badge">1枚目 / 3枚目</div>
+
+    <!-- 患者情報 -->
+    <div class="card">
+      <div class="patient-grid">
+        <div class="full">
+          <label class="field-label">記入日</label>
+          <div class="date-row">
+            <input type="number" id="entryYear" placeholder="例：2024" min="2000" max="2099" style="width:90px">
+            <span>年</span>
+            <input type="number" id="entryMonth" placeholder="月" min="1" max="12" style="width:60px">
+            <span>月</span>
+            <input type="number" id="entryDay" placeholder="日" min="1" max="31" style="width:60px">
+            <span>日</span>
+          </div>
+        </div>
+        <div class="full">
+          <label class="field-label">ふりがな</label>
+          <input type="text" id="furigana" placeholder="例：やまだ たろう">
+        </div>
+        <div class="full">
+          <label class="field-label">患者様名</label>
+          <input type="text" id="patientName" placeholder="例：山田 太郎">
+        </div>
+        <div>
+          <label class="field-label">ご連絡先（電話番号）</label>
+          <input type="tel" id="phone" placeholder="例：090-1234-5678">
+        </div>
+        <div>
+          <label class="field-label">生年月日</label>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <select id="gengo" style="width:80px">
+              <option value="">元号</option>
+              <option value="大">大正</option>
+              <option value="昭">昭和</option>
+              <option value="平">平成</option>
+              <option value="令">令和</option>
+            </select>
+            <input type="number" id="birthYear" placeholder="年" min="1" max="99" style="width:60px">
+            <span style="font-size:13px;color:#6b7280">年</span>
+            <input type="number" id="birthMonth" placeholder="月" min="1" max="12" style="width:55px">
+            <span style="font-size:13px;color:#6b7280">月</span>
+            <input type="number" id="birthDay" placeholder="日" min="1" max="31" style="width:55px">
+            <span style="font-size:13px;color:#6b7280">日</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q1 -->
+    <div class="card q-block">
+      <div class="q-title">Q1. インプラント治療をお考えの理由をお聞かせください。</div>
+      <div class="check-grid" id="q1">
+        <label class="check-item" onclick="toggle(this,'q1')"><span class="mark"></span>抜けた歯がある</label>
+        <label class="check-item" onclick="toggle(this,'q1')"><span class="mark"></span>抜けそう（抜く必要のある）歯がある</label>
+        <label class="check-item" onclick="toggle(this,'q1')"><span class="mark"></span>入れ歯やブリッジなどに不具合がある</label>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q1other" placeholder="具体的にお書きください">
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="card q-block">
+      <div class="q-title">Q2. インプラント治療で解消したい項目すべてにチェックを付けてください。</div>
+      <div class="check-grid" id="q2">
+        <label class="check-item" onclick="toggle(this,'q2')"><span class="mark"></span>モノがきちんと噛めるようになりたい</label>
+        <label class="check-item" onclick="toggle(this,'q2')"><span class="mark"></span>見た目をよくしたい</label>
+        <label class="check-item" onclick="toggle(this,'q2')"><span class="mark"></span>しゃべりづらさを解消したい</label>
+        <label class="check-item" onclick="toggle(this,'q2')"><span class="mark"></span>入れ歯やブリッジのお手入れから解放されたい</label>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q2other" placeholder="具体的にお書きください">
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="card q-block">
+      <div class="q-title">Q3. インプラントの相談経験についてお聞きします。</div>
+      <div class="check-grid" id="q3exp" style="margin-bottom:14px">
+        <label class="check-item radio" onclick="radioSelect(this,'q3exp')"><span class="mark"></span>今回が初めて</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q3exp')"><span class="mark"></span>他医院で相談をしたことがある</label>
+      </div>
+      <div class="q-sub" id="q3timeLabel">それはいつ頃ですか？</div>
+      <div class="check-grid" id="q3time">
+        <label class="check-item radio" onclick="radioSelect(this,'q3time')"><span class="mark"></span>１ヶ月以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q3time')"><span class="mark"></span>半年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q3time')"><span class="mark"></span>１年以上前</label>
+      </div>
+
+      <div class="q-sub" style="margin-top:14px;font-weight:700;color:#374151">治療を開始されなかった理由</div>
+      <div class="check-grid" id="q3reason">
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>ドクターに不安があった</label>
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>治療方針が分かりにくかった</label>
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>医院の設備が良くない</label>
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>治療費が高い</label>
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>骨の状態で無理だと言われた</label>
+        <label class="check-item" onclick="toggle(this,'q3reason')"><span class="mark"></span>健康上の理由で断られた</label>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q3other" placeholder="具体的にお書きください">
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="goPage(2)">次へ →</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 2 ===== -->
+  <div class="page" id="page2">
+    <div class="page-badge">2枚目 / 3枚目</div>
+
+    <!-- Q4 -->
+    <div class="card q-block">
+      <div class="q-title">Q4. インプラントの治療経験についてお聞きします。</div>
+      <div class="check-grid" id="q4exp" style="margin-bottom:14px">
+        <label class="check-item radio" onclick="radioSelect(this,'q4exp')"><span class="mark"></span>今回が初めて</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q4exp')"><span class="mark"></span>他医院で治療をしたことがある</label>
+      </div>
+      <div class="q-sub">それはいつ頃ですか？</div>
+      <div class="check-grid" id="q4time" style="margin-bottom:14px">
+        <label class="check-item radio" onclick="radioSelect(this,'q4time')"><span class="mark"></span>１年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q4time')"><span class="mark"></span>３年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q4time')"><span class="mark"></span>５年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q4time')"><span class="mark"></span>５年以上前</label>
+      </div>
+      <div class="q-sub">治療された部位はおわかりになりますか？</div>
+      <div class="jaw-group">
+        <div class="jaw-label">上顎</div>
+        <div class="check-grid" id="q4upper">
+          <label class="check-item" onclick="toggle(this,'q4upper')"><span class="mark"></span>左奥</label>
+          <label class="check-item" onclick="toggle(this,'q4upper')"><span class="mark"></span>左横</label>
+          <label class="check-item" onclick="toggle(this,'q4upper')"><span class="mark"></span>前歯</label>
+          <label class="check-item" onclick="toggle(this,'q4upper')"><span class="mark"></span>右横</label>
+          <label class="check-item" onclick="toggle(this,'q4upper')"><span class="mark"></span>右奥</label>
+        </div>
+      </div>
+      <div class="jaw-group" style="margin-top:10px">
+        <div class="jaw-label">下顎</div>
+        <div class="check-grid" id="q4lower">
+          <label class="check-item" onclick="toggle(this,'q4lower')"><span class="mark"></span>左奥</label>
+          <label class="check-item" onclick="toggle(this,'q4lower')"><span class="mark"></span>左横</label>
+          <label class="check-item" onclick="toggle(this,'q4lower')"><span class="mark"></span>前歯</label>
+          <label class="check-item" onclick="toggle(this,'q4lower')"><span class="mark"></span>右横</label>
+          <label class="check-item" onclick="toggle(this,'q4lower')"><span class="mark"></span>右奥</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="card q-block">
+      <div class="q-title">Q5. インプラント治療について、特に不安な点やお聞きになりたい点にチェックを付けてください。</div>
+      <div class="check-grid" id="q5">
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>治療全体の流れ</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>インプラント埋入について</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>痛みについて</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>人工歯について</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>治療費について</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>治療後のメンテナンスについて</label>
+        <label class="check-item" onclick="toggle(this,'q5')"><span class="mark"></span>治療期間について</label>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q5other" placeholder="具体的にお書きください">
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="card q-block">
+      <div class="q-title">Q6. インプラント治療に対するお考えをお聞かせください。</div>
+      <div class="check-grid" id="q6">
+        <label class="check-item radio" onclick="radioSelect(this,'q6')"><span class="mark"></span>治療を受けたい</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q6')"><span class="mark"></span>カウンセリングを受けて検討したい</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q6')"><span class="mark"></span>他医院とも比較したい</label>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="card q-block">
+      <div class="q-title">Q7. 現在の健康状態をお聞かせください。</div>
+      <div class="check-grid" id="q7" style="margin-bottom:14px">
+        <label class="check-item radio" onclick="radioSelect(this,'q7')"><span class="mark"></span>良好</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q7')"><span class="mark"></span>現在、お薬を常用している</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q7')"><span class="mark"></span>現在、治療を受けている</label>
+      </div>
+      <div class="other-row">
+        <label>詳細：</label>
+        <input type="text" id="q7detail" placeholder="具体的にお書きください（お薬の種類・治療内容など）">
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="card q-block">
+      <div class="q-title">Q8. 薬を飲んで副作用はありませんか？</div>
+      <div class="check-grid" id="q8" style="margin-bottom:12px">
+        <label class="check-item radio" onclick="radioSelect(this,'q8')"><span class="mark"></span>ない</label>
+        <label class="check-item" onclick="toggle(this,'q8')"><span class="mark"></span>かぶれやすい</label>
+        <label class="check-item" onclick="toggle(this,'q8')"><span class="mark"></span>胃が痛くなる</label>
+        <label class="check-item" onclick="toggle(this,'q8')"><span class="mark"></span>発疹が出る</label>
+        <label class="check-item" onclick="toggle(this,'q8')"><span class="mark"></span>かゆくなる</label>
+      </div>
+      <div class="q-sub">あった場合はいつ頃からですか？</div>
+      <div class="check-grid" id="q8when">
+        <label class="check-item radio" onclick="radioSelect(this,'q8when')"><span class="mark"></span>１年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q8when')"><span class="mark"></span>３年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q8when')"><span class="mark"></span>５年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q8when')"><span class="mark"></span>５年以上前</label>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="card q-block">
+      <div class="q-title">Q9. タバコについて</div>
+      <div class="check-grid" id="q9" style="margin-bottom:14px">
+        <label class="check-item radio" onclick="radioSelect(this,'q9')"><span class="mark"></span>吸わない</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q9')"><span class="mark"></span>喫煙歴なし</label>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <label style="font-size:14px;color:#374151">現在吸う：1日</label>
+        <input type="number" id="smokeNum" min="0" max="100" placeholder="0" style="width:65px">
+        <span style="font-size:14px;color:#374151">本</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <input type="number" id="smokeYearsAgo" placeholder="0" style="width:55px">
+        <span style="font-size:14px;color:#374151">年前まで吸っていた　1日</span>
+        <input type="number" id="smokePastNum" placeholder="0" style="width:55px">
+        <span style="font-size:14px;color:#374151">本</span>
+        <input type="number" id="smokePastYears" placeholder="0" style="width:55px">
+        <span style="font-size:14px;color:#374151">年間</span>
+      </div>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goPage(1)">← 戻る</button>
+      <button class="btn btn-primary" onclick="goPage(3)">次へ →</button>
+    </div>
+  </div>
+
+  <!-- ===== PAGE 3 ===== -->
+  <div class="page" id="page3">
+    <div class="page-badge">3枚目 / 3枚目</div>
+
+    <!-- Q10 -->
+    <div class="card q-block">
+      <div class="q-title">Q10. アレルギーや特異体質はありませんか？</div>
+      <div class="check-grid" id="q10" style="margin-bottom:12px">
+        <label class="check-item radio" onclick="radioSelect(this,'q10')"><span class="mark"></span>ない</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>かぶれやすい</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>喘息がある</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>蕁麻疹がでる</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>鼻がつまる</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>金属アレルギー</label>
+        <label class="check-item" onclick="toggle(this,'q10')"><span class="mark"></span>薬アレルギー</label>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q10other" placeholder="具体的にお書きください">
+      </div>
+      <div class="q-sub" style="margin-top:12px">あった場合はいつ頃からですか？</div>
+      <div class="check-grid" id="q10when">
+        <label class="check-item radio" onclick="radioSelect(this,'q10when')"><span class="mark"></span>１年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q10when')"><span class="mark"></span>３年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q10when')"><span class="mark"></span>５年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q10when')"><span class="mark"></span>５年以上前</label>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="card q-block">
+      <div class="q-title">Q11. 内科的な病気はありませんか？</div>
+      <div class="check-grid" id="q11" style="margin-bottom:12px">
+        <label class="check-item radio" onclick="radioSelect(this,'q11')"><span class="mark"></span>ない</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>腎臓</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>心臓</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>骨粗鬆症</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>リウマチ</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>肝炎</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>脳の病気</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>甲状腺疾患</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>精神疾患</label>
+        <label class="check-item" onclick="toggle(this,'q11')"><span class="mark"></span>緑内障</label>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <span style="font-size:13px;color:#374151">高血圧：上</span>
+        <input type="number" id="bpHigh" placeholder="---" style="width:65px">
+        <span style="font-size:13px;color:#374151">mmHg　下</span>
+        <input type="number" id="bpLow" placeholder="---" style="width:65px">
+        <span style="font-size:13px;color:#374151">mmHg</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <span style="font-size:13px;color:#374151">低血圧：上</span>
+        <input type="number" id="bpLowHigh" placeholder="---" style="width:65px">
+        <span style="font-size:13px;color:#374151">mmHg　下</span>
+        <input type="number" id="bpLowLow" placeholder="---" style="width:65px">
+        <span style="font-size:13px;color:#374151">mmHg</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <span style="font-size:13px;color:#374151">糖尿：空腹時</span>
+        <input type="number" id="sugarFasting" placeholder="---" style="width:65px">
+        <span style="font-size:13px;color:#374151">mg/dl　HbA1c</span>
+        <input type="number" id="sugarHba1c" placeholder="---" step="0.1" style="width:65px">
+        <span style="font-size:13px;color:#374151">%</span>
+      </div>
+      <div class="other-row">
+        <label>その他：</label>
+        <input type="text" id="q11other" placeholder="具体的にお書きください">
+      </div>
+      <div class="q-sub" style="margin-top:12px">あった場合はいつ頃からですか？</div>
+      <div class="check-grid" id="q11when">
+        <label class="check-item radio" onclick="radioSelect(this,'q11when')"><span class="mark"></span>１年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q11when')"><span class="mark"></span>３年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q11when')"><span class="mark"></span>５年以内</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q11when')"><span class="mark"></span>５年以上前</label>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="card q-block">
+      <div class="q-title">Q12. 緑内障がある方にお聞きします。緑内障の種類はご存知ですか？</div>
+      <div class="check-grid" id="q12">
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>知らない</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>原発閉塞緑内障</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>原発開放隅角緑内障</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>正常緑内障</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>続発緑内障</label>
+        <label class="check-item radio" onclick="radioSelect(this,'q12')"><span class="mark"></span>その他</label>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="card q-block">
+      <div class="q-title">Q13. ご予算をお聞かせください。（インプラント治療は設計によって費用が変わります）</div>
+      <div class="budget-grid" id="q13">
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">50万円以下</div>
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">50万〜100万円</div>
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">100万〜150万円</div>
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">150万〜200万円</div>
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">200万円以上</div>
+        <div class="budget-item" onclick="budgetSelect(this,'q13')">300万〜500万円</div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="card q-block">
+      <div class="q-title">Q14. 治療するにあたって何かご希望がございましたら、お聞かせください。</div>
+      <textarea id="q14" placeholder="ご自由にお書きください"></textarea>
+    </div>
+
+    <!-- consent -->
+    <div class="card">
+      <div style="font-weight:700;font-size:15px;text-align:center;margin-bottom:12px;color:#1a3a5c;text-decoration:underline">
+        初診カウンセリング受診の患者様へ　個人情報取り扱いについて
+      </div>
+      <div class="consent-box">
+        私は、初診カウンセリング結果および今後の治療情報について、医院と【インプラント】の間で共有することに同意します。
+      </div>
+      <label class="consent-check">
+        <input type="checkbox" id="consentCheck" onchange="checkConsent()">
+        <span>上記の個人情報取り扱いに同意します</span>
+      </label>
+    </div>
+
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goPage(2)">← 戻る</button>
+      <button class="btn btn-submit" id="submitBtn" onclick="submit()" disabled style="opacity:.5;cursor:not-allowed">送信する ✓</button>
+    </div>
+  </div>
+
+  <!-- ===== COMPLETE ===== -->
+  <div class="page" id="pageComplete">
+    <div class="card">
+      <div class="complete-screen">
+        <div class="complete-icon">✅</div>
+        <h2>ご記入ありがとうございました</h2>
+        <p>カウンセリング申込書の記入が完了しました。<br>スタッフにお渡しいただくか、印刷してお持ちください。</p>
+        <div class="complete-actions">
+          <button class="btn btn-print" onclick="window.print()">🖨 印刷する</button>
+          <button class="btn btn-ghost" onclick="reset()">最初から入力し直す</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const PAGES = ['page1','page2','page3','pageComplete'];
+  let current = 0;
+
+  function goPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page'+n).classList.add('active');
+    current = n - 1;
+    updateProgress();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function updateProgress() {
+    const total = 3;
+    const pct = Math.min(((current) / total) * 100, 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    const labels = ['1枚目','2枚目','3枚目','完了'];
+    document.getElementById('progressLabel').textContent = labels[current] || '';
+  }
+
+  // checkbox toggle
+  function toggle(el, groupId) {
+    el.classList.toggle('selected');
+  }
+
+  // radio (single select)
+  function radioSelect(el, groupId) {
+    document.querySelectorAll('#'+groupId+' .radio').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  // budget single select
+  function budgetSelect(el, groupId) {
+    document.querySelectorAll('#'+groupId+' .budget-item').forEach(b => b.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function checkConsent() {
+    const btn = document.getElementById('submitBtn');
+    const checked = document.getElementById('consentCheck').checked;
+    btn.disabled = !checked;
+    btn.style.opacity = checked ? '1' : '.5';
+    btn.style.cursor = checked ? 'pointer' : 'not-allowed';
+  }
+
+  function submit() {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('pageComplete').classList.add('active');
+    current = 3;
+    document.getElementById('progressFill').style.width = '100%';
+    document.getElementById('progressLabel').textContent = '完了';
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function reset() {
+    // reset all inputs
+    document.querySelectorAll('input[type="text"], input[type="tel"], input[type="number"], textarea, select').forEach(el => el.value = '');
+    document.querySelectorAll('.check-item, .budget-item').forEach(el => el.classList.remove('selected'));
+    document.getElementById('consentCheck').checked = false;
+    checkConsent();
+    goPage(1);
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
